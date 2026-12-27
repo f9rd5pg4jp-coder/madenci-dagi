@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Madenci Dağı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kaz, kur, keşfet. Arkadaşlarınla aynı dağda oynanan ücretsiz çevrimiçi madencilik oyunu.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Madenci Dağı"><meta property="og:title" content="Madenci Dağı: Gel birlikte oynayalım!"><meta property="og:description" content="Kaz, kur, keşfet. Ücretsiz, indirmeden hemen oyna."><meta property="og:image" content="https://f9rd5pg4jp-coder.github.io/madenci-dagi/paylas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="simge-192.png"><meta name="theme-color" content="#1c2f5e">
+<link rel="preconnect" href="https://madenci-dagi.onrender.com"><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500;700&family=Bungee&display=swap">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#2a1c4a url(bekle-y.jpg) 50% 62%/cover;color:#fff4dc;font:700 20px/1.3 "Fira Sans Condensed","Arial Narrow",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden}
+h1{margin:max(3vh,env(safe-area-inset-top)) 12px 0;font:400 min(17vh,10vw)/1.08 Bungee,Impact,sans-serif;text-transform:uppercase;color:#ffc02e;filter:drop-shadow(0 3px 0 #7a2c08) drop-shadow(0 8px 14px #0009)}
+main{width:min(92vw,440px);margin-bottom:max(5vh,env(safe-area-inset-bottom));padding:16px 20px 18px;border-radius:20px;background:#1d1430ee}
+#b{margin:0;font-size:25px;color:#ffc24a}#a{margin:4px 0 0;font-weight:500;font-size:18px;min-height:2.6em;display:grid;place-items:center}
+.c{height:14px;margin:12px 0 0;border-radius:7px;background:#0007;overflow:hidden}.c i{display:block;height:100%;width:4%;border-radius:7px;background:#ffc24a;transition:width .6s linear}
+#g{display:block;margin:14px 0 0;padding:13px;border-radius:14px;background:#ffc24a;color:#2b1606;text-decoration:none}#g[hidden]{display:none}
+@media(orientation:portrait){body{background:#2a1c4a url(bekle-d.jpg) 50% 60%/cover}h1{font-size:min(15.4vw,13vh);max-width:min-content;margin-top:max(7vh,env(safe-area-inset-top))}}
+</style></head><body>
+<h1>Madenci Dağı</h1>
+<main role="status"><p id="b">Dağ uyanıyor…</p><p id="a">Oyun birazdan kendiliğinden açılacak.</p><div class="c"><i id="i"></i></div><a id="g" hidden href="https://madenci-dagi.onrender.com/">Oyuna git</a></main>
+<noscript><a href="https://madenci-dagi.onrender.com/">Oyuna git</a></noscript>
+<script>
+// Karşılama: sunucu uykudaysa uyandırır, hazır olunca oyunu açar. Oyunun kendi adresinde (sw.js gösterir) sayfayı yeniler,
+// hiç uyumayan ayrı adreste ise davet bilgisiyle birlikte oyuna geçer.
+(() => {
+  const E = id => document.getElementById(id), DIS = /\.github\.io$/.test(location.hostname), OY = DIS ? 'https://madenci-dagi.onrender.com' : location.origin, git = OY + '/' + location.search, t0 = Date.now();
+  let en = !/^tr/i.test(navigator.language || 'tr'); if (!DIS) try { const d = localStorage.getItem('md-dil'); if (d) en = d == 'en'; } catch {}
+  const S = en ? { b: 'Waking up the mountain…', h: 'Ready, here we go!', g: 'Go to the game', u: 'It is taking a little longer than usual. Hang on, or tap the button.', l: ['The game will open by itself shortly.', 'Tip: Tap Dig right as the ring closes to break rocks faster.', 'Tip: Ore deep inside the caves is worth more.', 'Tip: You can live in the same house with your friends.'] }
+    : { b: 'Dağ uyanıyor…', h: 'Hazır, giriyoruz!', g: 'Oyuna git', u: 'Biraz uzun sürdü. Az daha bekle ya da düğmeye dokun.', l: ['Oyun birazdan kendiliğinden açılacak.', 'İpucu: Halka küçülünce Kaz’a dokun, kaya daha hızlı kırılır.', 'İpucu: Mağaraların derinindeki maden daha değerlidir.', 'İpucu: Arkadaşlarınla aynı evde yaşayabilirsin.'] };
+  document.documentElement.lang = en ? 'en' : 'tr'; E('b').textContent = S.b; E('a').textContent = S.l[0]; E('g').textContent = S.g; E('g').href = git;
+  let bit = 0; const ac = () => { if (bit) return; bit = 1; clearInterval(iv); E('b').textContent = S.h; E('i').style.width = '100%'; if (DIS) return location.replace(git); navigator.serviceWorker?.controller?.postMessage('git'); setTimeout(() => location.reload(), 150); };
+  const iv = setInterval(() => { const s = (Date.now() - t0) / 1000; E('i').style.width = 4 + 92 * (1 - Math.exp(-s / 32)) + '%'; const uz = s > 90; E('a').textContent = uz ? S.u : S.l[Math.floor(s / 7) % S.l.length]; E('g').hidden = !uz; }, 1000);
+  E('g').onclick = e => { if (!DIS) { e.preventDefault(); ac(); } };
+  const sor = async () => { if (bit) return; const c = new AbortController(), z = setTimeout(() => c.abort(), 75000); try { const r = await fetch(OY + '/uyan', { cache: 'no-store', signal: c.signal }); if (r.ok && (await r.text()).trim() == 'hazir') return ac(); } catch {} clearTimeout(z); setTimeout(sor, 2500); }; sor();
+})();
+</script></body></html>
